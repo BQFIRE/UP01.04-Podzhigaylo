@@ -29,6 +29,17 @@ namespace UP01.Shoes
             ShowPage(catalog, "Каталог");
         }
 
+        internal void ShowOrders(CatalogPage catalog, User user)
+        {
+            ShowPage(new OrdersPage(this, catalog, user.RoleID == Core.AdministratorRole), "Заказы");
+        }
+
+        internal void ReturnToCatalog(CatalogPage catalog)
+        {
+            catalog.RefreshProducts();
+            ShowPage(catalog, "Каталог");
+        }
+
         internal void RunDatabaseAction(Action action)
         {
             try

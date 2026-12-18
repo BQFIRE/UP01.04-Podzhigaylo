@@ -23,7 +23,8 @@ namespace UP01.Shoes
             this.user = user;
             canUseTools = user != null && user.RoleID >= Core.ManagerRole;
             isAdmin = user?.RoleID == Core.AdministratorRole;
-            CatalogTools.Visibility = canUseTools ? Visibility.Visible : Visibility.Collapsed;
+            OrdersButton.Visibility = canUseTools ? Visibility.Visible : Visibility.Collapsed;
+            CatalogTools.Visibility = OrdersButton.Visibility;
             AddProductButton.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
             SortBox.ItemsSource = new[]
             {
@@ -87,6 +88,14 @@ namespace UP01.Shoes
             var items = result.ToList();
             ProductList.ItemsSource = items;
             ProductCount.Text = items.Count == 0 ? "Товары не найдены" : $"Показано товаров: {items.Count} из {products.Count}";
+        }
+
+        private void ShowOrders(object sender, RoutedEventArgs e)
+        {
+            if (canUseTools)
+            {
+                main.RunDatabaseAction(() => main.ShowOrders(this, user));
+            }
         }
 
         private void LogOut(object sender, RoutedEventArgs e) => main.ShowLogin();

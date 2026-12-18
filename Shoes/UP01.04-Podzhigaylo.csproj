@@ -105,11 +105,15 @@
     <Compile Include="PhotoFiles.cs" />
     <Page Include="LoginPage.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Page Include="CatalogPage.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="OrdersPage.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Compile Include="LoginPage.xaml.cs"><DependentUpon>LoginPage.xaml</DependentUpon></Compile>
     <Compile Include="CatalogPage.xaml.cs"><DependentUpon>CatalogPage.xaml</DependentUpon></Compile>
+    <Compile Include="OrdersPage.xaml.cs"><DependentUpon>OrdersPage.xaml</DependentUpon></Compile>
     <Page Include="Styles.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Page Include="ProductWindow.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="OrderWindow.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Compile Include="ProductWindow.xaml.cs"><DependentUpon>ProductWindow.xaml</DependentUpon></Compile>
+    <Compile Include="OrderWindow.xaml.cs"><DependentUpon>OrderWindow.xaml</DependentUpon></Compile>
     <Compile Include="Data\*.cs" />
     <EntityDeploy Include="Data\Model1.edmx" />
     <None Include="Data\Model1.edmx.diagram">

@@ -4,6 +4,7 @@
     <DockPanel>
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="OrdersButton" Content="Заказы" Click="ShowOrders"/>
                 <Button x:Name="AddProductButton" Content="Добавить товар" Click="AddProduct" Style="{StaticResource AccentButton}"/>
                 <Button Content="Выход" Click="LogOut"/>
             </StackPanel>
