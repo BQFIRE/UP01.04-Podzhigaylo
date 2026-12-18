@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="UP01.Shoes.CatalogPage" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Выход" Click="LogOut"/>
+            </StackPanel>
+            <TextBlock Text="Каталог" FontSize="20"/>
+        </DockPanel>
+        <TextBlock x:Name="ProductCount" DockPanel.Dock="Bottom" Margin="0,6,0,0"/>
+        <ListBox x:Name="ProductList" HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{Binding RowColor}"
+                            BorderBrush="Gray" BorderThickness="1" Padding="6" Margin="0,2">
+                        <DockPanel>
+                            <Image DockPanel.Dock="Left" Source="{Binding DisplayPhoto}" Width="128" Height="105" Margin="0,0,8,0"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding DiscountText}" Width="104" TextAlignment="Center" VerticalAlignment="Center"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Heading}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Details}" TextWrapping="Wrap"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Цена: "/>
+                                    <TextBlock Text="{Binding PriceText}" Background="White"
+                                               Foreground="{Binding PriceColor}" TextDecorations="{Binding PriceDecoration}"/>
+                                    <TextBlock Text="{Binding FinalPriceText}" Background="White" Foreground="Black" Margin="4,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>

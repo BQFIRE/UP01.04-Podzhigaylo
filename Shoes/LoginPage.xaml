@@ -1,0 +1,15 @@
+﻿<UserControl x:Class="UP01.Shoes.LoginPage" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <StackPanel Width="235" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Вход" FontSize="20" Margin="0,0,0,12"/>
+            <TextBlock Text="Логин"/>
+            <TextBox x:Name="LoginBox" Height="26" MaxLength="250" Margin="0,3,0,8"/>
+            <TextBlock Text="Пароль"/>
+            <PasswordBox x:Name="PasswordBox" Height="26" MaxLength="150" Margin="0,3,0,12"/>
+            <Button Content="Войти" Click="LogIn" IsDefault="True" Style="{StaticResource AccentButton}" Margin="0,0,0,6"/>
+            <Button Content="Войти как гость" Click="EnterAsGuest" Margin="0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

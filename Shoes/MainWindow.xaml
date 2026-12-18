@@ -1,9 +1,15 @@
 ﻿<Window x:Class="UP01.Shoes.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Style="{StaticResource {x:Type Window}}" WindowStartupLocation="CenterScreen"
-        Title="ООО «Обувь»" Width="500" Height="360">
-    <Grid>
-        <TextBlock Text="ООО «Обувь»" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="26"/>
-    </Grid>
+        Title="ООО «Обувь»" Width="900" Height="630" MinWidth="780" MinHeight="480"
+        WindowStartupLocation="CenterScreen" Language="ru-RU"
+        Style="{StaticResource {x:Type Window}}">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Background="{StaticResource HeaderColor}" Height="48">
+            <Image x:Name="Logo" DockPanel.Dock="Left" Width="32" Margin="10,5"/>
+            <TextBlock x:Name="UserName" DockPanel.Dock="Right" Foreground="Black" Margin="10" VerticalAlignment="Center"/>
+            <TextBlock Text="ООО «Обувь»" Foreground="Black" FontSize="20" VerticalAlignment="Center"/>
+        </DockPanel>
+        <ContentControl x:Name="Screen" Margin="12"/>
+    </DockPanel>
 </Window>

@@ -102,6 +102,11 @@
     <PackageReference Include="EntityFramework" Version="6.5.2" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
+    <Compile Include="PhotoFiles.cs" />
+    <Page Include="LoginPage.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="CatalogPage.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="LoginPage.xaml.cs"><DependentUpon>LoginPage.xaml</DependentUpon></Compile>
+    <Compile Include="CatalogPage.xaml.cs"><DependentUpon>CatalogPage.xaml</DependentUpon></Compile>
     <Page Include="Styles.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Compile Include="Data\*.cs" />
     <EntityDeploy Include="Data\Model1.edmx" />
