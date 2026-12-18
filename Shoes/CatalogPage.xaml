@@ -4,13 +4,22 @@
     <DockPanel>
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="AddProductButton" Content="Добавить товар" Click="AddProduct" Style="{StaticResource AccentButton}"/>
                 <Button Content="Выход" Click="LogOut"/>
             </StackPanel>
             <TextBlock Text="Каталог" FontSize="20"/>
         </DockPanel>
+        <WrapPanel x:Name="CatalogTools" DockPanel.Dock="Top" Margin="0,0,0,8">
+            <TextBlock Text="Поиск" Margin="0,3,5,0"/>
+            <TextBox x:Name="SearchBox" Width="175" Margin="0,0,10,0" TextChanged="SearchChanged"/>
+            <TextBlock Text="Поставщик" Margin="0,3,5,0"/>
+            <ComboBox x:Name="SupplierBox" Width="170" Margin="0,0,10,0" SelectionChanged="SelectionChanged"/>
+            <TextBlock Text="Сортировка" Margin="0,3,5,0"/>
+            <ComboBox x:Name="SortBox" Width="145" SelectionChanged="SelectionChanged"/>
+        </WrapPanel>
         <TextBlock x:Name="ProductCount" DockPanel.Dock="Bottom" Margin="0,6,0,0"/>
         <ListBox x:Name="ProductList" HorizontalContentAlignment="Stretch"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="EditProduct" KeyDown="EditProductWithEnter">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border Background="{Binding RowColor}"

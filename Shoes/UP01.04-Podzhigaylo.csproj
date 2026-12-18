@@ -108,6 +108,8 @@
     <Compile Include="LoginPage.xaml.cs"><DependentUpon>LoginPage.xaml</DependentUpon></Compile>
     <Compile Include="CatalogPage.xaml.cs"><DependentUpon>CatalogPage.xaml</DependentUpon></Compile>
     <Page Include="Styles.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="ProductWindow.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="ProductWindow.xaml.cs"><DependentUpon>ProductWindow.xaml</DependentUpon></Compile>
     <Compile Include="Data\*.cs" />
     <EntityDeploy Include="Data\Model1.edmx" />
     <None Include="Data\Model1.edmx.diagram">
