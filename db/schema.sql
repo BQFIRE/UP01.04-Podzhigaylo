@@ -80,8 +80,8 @@ CREATE TABLE dbo.[Order] (
     [OrderDate] date NOT NULL,
     [DeliveryDate] date NULL,
     [OrderPickupPointID] int NOT NULL REFERENCES dbo.OrderPickUpPoint(ID),
-    [ClientID] int NOT NULL REFERENCES dbo.[User](ID),
-    [PickUpCode] nvarchar(50) NOT NULL,
+    [ClientID] int NULL REFERENCES dbo.[User](ID),
+    [PickUpCode] nvarchar(50) NULL,
     [StatusID] int NOT NULL REFERENCES dbo.[Status](ID),
     CHECK (DeliveryDate >= OrderDate)
 );

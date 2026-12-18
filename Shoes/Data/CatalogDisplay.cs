@@ -19,7 +19,7 @@ namespace UP01.Shoes
         public bool LargeDiscount => Discount > 15;
         public bool OutOfStock => Quantity == 0;
         public BitmapSource DisplayPhoto => PhotoFiles.Load(Photo);
-        public string Heading => $"{Category.Name} | {Name}  ·  {Article}";
+        public string Heading => $"{Category.Name} | {Name}  ({Article})";
         public string Details => $"{Description}\nПроизводитель: {Manufacturer.Name}\nПоставщик: {Supplier.Name}"
             + $"\nРазмеры: {Sizes}\nЕдиница измерения: {UnitOfMeasurement}\nНа складе: {Quantity}";
         public string DiscountText => $"Скидка: {Discount}%";

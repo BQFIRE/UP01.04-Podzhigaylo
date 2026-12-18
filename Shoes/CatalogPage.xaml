@@ -18,9 +18,8 @@
             <TextBlock Text="Сортировка" Margin="0,3,5,0"/>
             <ComboBox x:Name="SortBox" Width="145" SelectionChanged="SelectionChanged"/>
         </WrapPanel>
-        <TextBlock x:Name="ProductCount" DockPanel.Dock="Bottom" Margin="0,6,0,0"/>
         <ListBox x:Name="ProductList" HorizontalContentAlignment="Stretch"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="EditProduct" KeyDown="EditProductWithEnter">
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="EditProduct">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border Background="{Binding RowColor}"

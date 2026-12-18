@@ -50,15 +50,6 @@ namespace UP01.Shoes
             }
         }
 
-        private void EditOrderWithEnter(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter && OrderList.SelectedItem is Order order)
-            {
-                e.Handled = true;
-                OpenOrder(order.ID);
-            }
-        }
-
         private void OpenOrder(int? id)
         {
             if (!isAdmin)

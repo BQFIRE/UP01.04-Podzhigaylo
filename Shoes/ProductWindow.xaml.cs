@@ -18,7 +18,6 @@ namespace UP01.Shoes
     {
         private readonly int? productId;
         private BitmapSource newPhoto;
-        private bool removePhoto;
         private readonly ObservableCollection<SizeRow> sizes = new ObservableCollection<SizeRow>();
 
         public class SizeRow
@@ -83,7 +82,6 @@ namespace UP01.Shoes
             {
                 var image = PhotoFiles.ReadForUpload(dialog.FileName);
                 newPhoto = image;
-                removePhoto = false;
                 PhotoPreview.Source = image;
             }
             catch (Exception exception) when (exception is IOException || exception is NotSupportedException
@@ -94,19 +92,17 @@ namespace UP01.Shoes
             }
         }
 
-        private void RemovePhoto(object sender, RoutedEventArgs e)
-        {
-            newPhoto = null;
-            removePhoto = true;
-            PhotoPreview.Source = PhotoFiles.Load(null);
-        }
-
         private void SaveProduct(object sender, RoutedEventArgs e)
         {
             var article = ArticleBox.Text.Trim();
             var name = ProductNameBox.Text.Trim();
             var description = DescriptionBox.Text.Trim();
             var unit = UnitBox.Text.Trim();
+            if (article.Contains(","))
+            {
+                ShowError("Укажите артикул без запятых. В заказе запятые разделяют позиции.");
+                return;
+            }
             if (article.Length == 0 || name.Length == 0 || description.Length == 0 || unit.Length == 0)
             {
                 ShowError("Заполните артикул, наименование, описание и единицу измерения.");
@@ -202,13 +198,9 @@ namespace UP01.Shoes
                         savedPhoto = PhotoFiles.Save(newPhoto);
                         product.Photo = savedPhoto;
                     }
-                    else if (removePhoto)
-                    {
-                        product.Photo = null;
-                    }
 
                     context.SaveChanges();
-                    if ((removePhoto || savedPhoto != null) && !photoIsShared)
+                    if (savedPhoto != null && !photoIsShared)
                     {
                         // Файл старого фото остаётся доступен до успешной записи в БД.
                         PhotoFiles.TryDelete(oldPhoto);

@@ -23,7 +23,7 @@ namespace UP01.Shoes
         public System.DateTime OrderDate { get; set; }
         public Nullable<System.DateTime> DeliveryDate { get; set; }
         public int OrderPickupPointID { get; set; }
-        public int ClientID { get; set; }
+        public int? ClientID { get; set; }
         public string PickUpCode { get; set; }
         public int StatusID { get; set; }
 

@@ -85,9 +85,7 @@ namespace UP01.Shoes
                 }
             }
 
-            var items = result.ToList();
-            ProductList.ItemsSource = items;
-            ProductCount.Text = items.Count == 0 ? "Товары не найдены" : $"Показано товаров: {items.Count} из {products.Count}";
+            ProductList.ItemsSource = result.ToList();
         }
 
         private void ShowOrders(object sender, RoutedEventArgs e)
@@ -107,15 +105,6 @@ namespace UP01.Shoes
             var item = ItemsControl.ContainerFromElement(ProductList, (DependencyObject)e.OriginalSource) as ListBoxItem;
             if (item?.DataContext is Product product)
             {
-                OpenProduct(product.ID);
-            }
-        }
-
-        private void EditProductWithEnter(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter && ProductList.SelectedItem is Product product)
-            {
-                e.Handled = true;
                 OpenProduct(product.ID);
             }
         }

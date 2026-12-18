@@ -19,7 +19,6 @@
                 <StackPanel Margin="0,0,16,0">
                     <Image x:Name="PhotoPreview" Width="160" Height="120" Stretch="Uniform"/>
                     <Button Content="Выбрать фото…" Click="ChoosePhoto" Margin="0,8,0,0"/>
-                    <Button Content="Убрать фото" Click="RemovePhoto" Margin="0,8,0,0"/>
                     <TextBlock Text="До 300 × 200 пикселей" TextWrapping="Wrap" Margin="0,6,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1">

@@ -27,8 +27,8 @@
           <Property Name="OrderDate" Type="date" Nullable="false"/>
           <Property Name="DeliveryDate" Type="date"/>
           <Property Name="OrderPickupPointID" Type="int" Nullable="false"/>
-          <Property Name="ClientID" Type="int" Nullable="false"/>
-          <Property Name="PickUpCode" Type="nvarchar" MaxLength="50" Nullable="false"/>
+          <Property Name="ClientID" Type="int" Nullable="true"/>
+          <Property Name="PickUpCode" Type="nvarchar" MaxLength="50" Nullable="true"/>
           <Property Name="StatusID" Type="int" Nullable="false"/>
         </EntityType>
         <EntityType Name="OrderPickUpPoint">
@@ -129,7 +129,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Order_User">
-          <End Role="User" Type="Self.User" Multiplicity="1"/>
+          <End Role="User" Type="Self.User" Multiplicity="0..1"/>
           <End Role="Order" Type="Self.Order" Multiplicity="*"/>
           <ReferentialConstraint>
             <Principal Role="User">
@@ -305,8 +305,8 @@
           <Property Name="OrderDate" Type="DateTime" Nullable="false" Precision="0"/>
           <Property Name="DeliveryDate" Type="DateTime" Precision="0"/>
           <Property Name="OrderPickupPointID" Type="Int32" Nullable="false"/>
-          <Property Name="ClientID" Type="Int32" Nullable="false"/>
-          <Property Name="PickUpCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false"/>
+          <Property Name="ClientID" Type="Int32" Nullable="true"/>
+          <Property Name="PickUpCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="true"/>
           <Property Name="StatusID" Type="Int32" Nullable="false"/>
           <NavigationProperty Name="OrderPickUpPoint" Relationship="Self.FK_Order_OrderPickUpPoint" FromRole="Order" ToRole="OrderPickUpPoint"/>
           <NavigationProperty Name="Status" Relationship="Self.FK_Order_Status" FromRole="Order" ToRole="Status"/>
@@ -449,7 +449,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Order_User">
-          <End Role="User" Type="Self.User" Multiplicity="1"/>
+          <End Role="User" Type="Self.User" Multiplicity="0..1"/>
           <End Role="Order" Type="Self.Order" Multiplicity="*"/>
           <ReferentialConstraint>
             <Principal Role="User">

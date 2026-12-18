@@ -11,7 +11,7 @@
             <TextBlock Text="Заказы" FontSize="20"/>
         </DockPanel>
         <ListBox x:Name="OrderList" HorizontalContentAlignment="Stretch"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="EditOrder" KeyDown="EditOrderWithEnter">
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="EditOrder">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Gray" BorderThickness="1" Margin="0,2" Padding="6">
