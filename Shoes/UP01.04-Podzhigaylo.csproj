@@ -99,9 +99,15 @@
     <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
     <Page Include="Styles.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="Data\*.cs" />
+    <EntityDeploy Include="Data\Model1.edmx" />
+    <None Include="Data\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </None>
     <Content Include="..\images\*.*">
       <Link>images\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
